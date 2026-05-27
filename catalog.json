@@ -1,0 +1,56 @@
+{
+    "community": {
+        "matterjs-server": {
+            "name": "matterjs-server",
+            "title": "Matter.js Server",
+            "description": "Matter.js Server is a Matter Controller WebSocket server built on the JavaScript Matter SDK. It is a drop-in replacement for the Python Matter Server, usable with Home Assistant and other Matter clients.",
+            "app_readme": "<h1>Matter.js Server</h1>\n<p><a href=\"https://github.com/matter-js/matterjs-server\">Matter.js Server</a> is a Matter Controller WebSocket server built on the JavaScript Matter SDK. It serves as the foundation for Matter support in Home Assistant and other clients, and is a drop-in replacement for the Python Matter Server.</p>",
+            "categories": [
+                "home-automation"
+            ],
+            "tags": [
+                "home-automation",
+                "matter",
+                "smart-home",
+                "iot"
+            ],
+            "icon_url": "https://media.sys.truenas.net/apps/matterjs-server/icons/icon.svg",
+            "screenshots": [],
+            "healthy": true,
+            "healthy_error": null,
+            "home": "https://github.com/matter-js/matterjs-server",
+            "location": "/trains/community/matterjs-server",
+            "latest_version": "1.0.0",
+            "latest_app_version": "0.7.1",
+            "latest_human_version": "0.7.1_1.0.0",
+            "last_update": "2026-05-26 21:58:50",
+            "maintainers": [
+                {
+                    "email": "dev@truenas.com",
+                    "name": "truenas",
+                    "url": "https://www.truenas.com/"
+                }
+            ],
+            "recommended": false,
+            "sources": [
+                "https://github.com/matter-js/matterjs-server",
+                "https://github.com/matter-js/matter.js"
+            ],
+            "capabilities": [
+                {
+                    "description": "Matter.js Server is able to send ICMP echo (ping) requests to Matter devices",
+                    "name": "NET_RAW"
+                }
+            ],
+            "run_as_context": [
+                {
+                    "description": "Container [matterjs-server] runs as any non-root user and group by default. Run as root (0:0) is required only for BLE commissioning via a host Bluetooth adapter.",
+                    "gid": 568,
+                    "group_name": "Host group is [apps]",
+                    "uid": 568,
+                    "user_name": "Host user is [apps]"
+                }
+            ]
+        }
+    }
+}

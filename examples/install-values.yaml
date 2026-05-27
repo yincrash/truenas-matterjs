@@ -1,0 +1,65 @@
+# Values file for "Install via YAML" on a real TrueNAS SCALE box.
+#
+# Before rendering: replace the two paths below with real dataset paths on
+# your pool. Create the dataset(s) first (TrueNAS UI: Datasets -> Add Dataset).
+# Typical pattern: tank/apps/matterjs with sub-datasets data and ota.
+#
+#   mkdir on TrueNAS is not enough — the dataset must exist for proper ZFS
+#   integration. Once created the mountpoint /mnt/<pool>/.../data will exist
+#   and be writable.
+
+resources:
+  limits:
+    cpus: 2.0
+    memory: 1024
+
+TZ: Etc/UTC
+
+matterjs:
+  log_level: info
+  log_file: ""
+  primary_interface: ""        # set to e.g. "eno1" if you hit Avahi conflicts
+  listen_address: ""
+  production_mode: false
+  disable_dashboard: false
+  vendor_id: ""
+  fabric_id: ""
+  dcl:
+    enable_test_net_dcl: false
+    disable_dcl_seed: false
+  ota:
+    disable_ota: false
+    enable_provider: false     # set true and create the ota dataset to host firmware
+  ble:
+    bluetooth_adapter: ""
+    ble_proxy: true            # leave on if you plan to bridge from Home Assistant
+  additional_envs: []
+
+run_as:
+  user: 568
+  group: 568
+
+network:
+  host_network: true
+  web_port:
+    bind_mode: published
+    port_number: 5580
+
+# Host-path mode: the source dirs must already exist on TrueNAS.
+# auto_permissions: true makes the bundled permissions init container chown
+# the dataset to the run_as user/group on every start. Set to false if you
+# want to manage ownership yourself.
+storage:
+  data:
+    type: host_path
+    host_path_config:
+      acl_enable: false
+      auto_permissions: true
+      path: /mnt/CHANGE_ME/apps/matterjs/data
+  ota:
+    type: host_path
+    host_path_config:
+      acl_enable: false
+      auto_permissions: true
+      path: /mnt/CHANGE_ME/apps/matterjs/ota
+  additional_storage: []

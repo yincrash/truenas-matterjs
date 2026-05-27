@@ -1,0 +1,79 @@
+# Values file for the macvlan deployment pattern on a real TrueNAS SCALE box.
+#
+# Prerequisites (run on the TrueNAS host via SSH, ONCE):
+#
+#   docker network create -d macvlan \
+#     -o parent=<<HOST_NIC>>                       \
+#     --subnet=<<LAN_SUBNET>> --gateway=<<LAN_GW>> \
+#     matter_lan
+#
+# For Thread Matter devices (IPv6 required end-to-end), also add IPv6 args:
+#   --ipv6 --subnet=<<IPv6_SUBNET>> --gateway=<<IPv6_GW>>
+#
+# After creating the network, edit the host_path paths and ipv4_address below
+# to match your environment, then render with --skip-network-check (see
+# scripts/render.py) and paste the output into TrueNAS "Install via YAML".
+
+resources:
+  limits:
+    cpus: 2.0
+    memory: 1024
+
+TZ: Etc/UTC
+
+matterjs:
+  log_level: info
+  log_file: ""
+  primary_interface: ""
+  listen_address: ""
+  production_mode: false
+  disable_dashboard: false
+  vendor_id: ""
+  fabric_id: ""
+  dcl:
+    enable_test_net_dcl: false
+    disable_dcl_seed: false
+  ota:
+    disable_ota: false
+    enable_provider: false
+  ble:
+    bluetooth_adapter: ""
+    ble_proxy: true
+  additional_envs: []
+
+run_as:
+  user: 568
+  group: 568
+
+network:
+  host_network: false
+  # bind_mode: "" (none) — with macvlan, the container IS on the LAN, so docker
+  # port publishing does not apply. The portal link in the TrueNAS UI is
+  # suppressed as a side effect; access the dashboard directly at the macvlan
+  # IP above, e.g. http://192.168.1.200:5580/
+  web_port:
+    bind_mode: ""
+    port_number: 5580
+  additional_ports: []
+  networks:
+    - name: matter_lan
+      containers:
+        - name: matterjs-server
+          config:
+            ipv4_address: 192.168.1.200    # CHANGE: outside your DHCP range
+            # ipv6_address: fd00:abcd::200 # uncomment if the macvlan has IPv6
+
+storage:
+  data:
+    type: host_path
+    host_path_config:
+      acl_enable: false
+      auto_permissions: true
+      path: /mnt/CHANGE_ME/apps/matterjs/data
+  ota:
+    type: host_path
+    host_path_config:
+      acl_enable: false
+      auto_permissions: true
+      path: /mnt/CHANGE_ME/apps/matterjs/ota
+  additional_storage: []
